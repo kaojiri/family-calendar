@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家族共有カレンダー</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <button id="prevBtn">&lt;</button>
+            <h1 id="monthYear"></h1>
+            <button id="nextBtn">&gt;</button>
+            <button id="todayBtn">今日</button>
+            <div class="view-controls">
+                <button id="monthView" class="active">月</button>
+                <button id="weekView">週</button>
+                <button id="yearView">年</button>
+            </div>
+        </div>
+        <div class="toolbar">
+            <input type="text" id="familyId" placeholder="ファミリーID" maxlength="20">
+            <button id="connectBtn">接続</button>
+            <span id="connectionStatus">未接続</span>
+            <button id="exportBtn">エクスポート</button>
+            <input type="file" id="importFile" accept=".json" style="display:none">
+            <button id="importBtn">インポート</button>
+            <button id="holidayBtn">祝日表示</button>
+            <button id="notificationBtn">通知設定</button>
+            <button id="alignColumnsBtn">列幅を揃える</button>
+        </div>
+        <div class="family-names">
+            <div class="empty-space"></div>
+            <input type="text" id="member1" placeholder="家族1" value="お父さん">
+            <input type="text" id="member2" placeholder="家族2" value="お母さん">
+            <input type="text" id="member3" placeholder="家族3" value="子供1">
+            <input type="text" id="member4" placeholder="家族4" value="子供2">
+            <input type="text" id="member5" placeholder="家族5" value="子供3">
+        </div>
+        <div class="calendar-grid">
+            <div class="grid-headers">
+                <div class="date-header">日付</div>
+                <div class="member-header">家族1</div>
+                <div class="member-header">家族2</div>
+                <div class="member-header">家族3</div>
+                <div class="member-header">家族4</div>
+                <div class="member-header">家族5</div>
+            </div>
+            <div id="calendar-days"></div>
+        </div>
+    </div>
+    
+    <!-- 編集モーダル -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="existingSchedules" class="existing-schedules"></div>
+                <div class="form-group">
+                    <label>新しい予定:</label>
+                    <textarea id="scheduleText" placeholder="予定を入力してください..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>時間:</label>
+                    <input type="time" id="startTime">
+                    <span>〜</span>
+                    <input type="time" id="endTime">
+                </div>
+                <div class="form-group">
+                    <label>色:</label>
+                    <select id="eventColor">
+                        <option value="#4a90e2">青</option>
+                        <option value="#f39c12">オレンジ</option>
+                        <option value="#27ae60">緑</option>
+                        <option value="#e74c3c">赤</option>
+                        <option value="#9b59b6">紫</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>繰り返し:</label>
+                    <select id="repeatType">
+                        <option value="none">なし</option>
+                        <option value="daily">毎日</option>
+                        <option value="weekly">毎週</option>
+                        <option value="monthly">毎月</option>
+                        <option value="period">期間指定</option>
+                    </select>
+                </div>
+                <div class="form-group" id="periodGroup" style="display:none;">
+                    <label>期間:</label>
+                    <input type="date" id="startDate">
+                    <span>〜</span>
+                    <input type="date" id="endDate">
+                </div>
+                <div class="form-group">
+                    <label>通知:</label>
+                    <input type="checkbox" id="enableNotification">
+                    <select id="notificationTime">
+                        <option value="0">開始時刻</option>
+                        <option value="15">15分前</option>
+                        <option value="30">30分前</option>
+                        <option value="60">1時間前</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="deleteBtn" class="delete-btn">削除</button>
+                <button id="saveBtn">保存</button>
+                <button id="cancelBtn">キャンセル</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
